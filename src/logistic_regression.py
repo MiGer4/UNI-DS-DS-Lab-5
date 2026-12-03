@@ -17,10 +17,10 @@ def read_csv(file_path: str) -> pd.DataFrame:
     pd.DataFrame: Loaded data.
     """
 
-    return data
+    return pd.read_csv(file_path)
 
 
-def train_logistic_regression(X: np.array, y: np.array) -> LogisticRegression:
+def train_logistic_regression(X: np.ndarray, y: np.ndarray) -> LogisticRegression:
     """
     Trains a logistic regression model.
 
@@ -32,10 +32,12 @@ def train_logistic_regression(X: np.array, y: np.array) -> LogisticRegression:
     LogisticRegression: Trained logistic regression model.
     """
 
+    model = LogisticRegression()
+    model.fit(X, y)
     return model
 
 
-def evaluate_model(y_true: np.array, y_pred: np.array) -> dict:
+def evaluate_model(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     """
     Evaluates the model using various metrics.
 
@@ -47,7 +49,12 @@ def evaluate_model(y_true: np.array, y_pred: np.array) -> dict:
     dict: Evaluation metrics (accuracy, precision, recall, F1-score).
     """
 
-    return {"Accuracy": accuracy, "Precision": precision, "Recall": recall, "F1-Score": f1}
+    return {
+        "Accuracy": accuracy_score(y_true, y_pred),
+        "Precision": precision_score(y_true, y_pred, zero_division=0),
+        "Recall": recall_score(y_true, y_pred, zero_division=0),
+        "F1-Score": f1_score(y_true, y_pred, zero_division=0),
+    }
 
 
 def visualize_decision_boundary(X: np.array, y: np.array, model: LogisticRegression) -> None:

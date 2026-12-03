@@ -1,3 +1,5 @@
+import warnings
+
 import pytest
 import numpy as np
 import pandas as pd
@@ -36,13 +38,22 @@ def test_evaluate_model():
     Test the evaluate_model function.
     """
     y_true = np.array([0, 1, 1])
-    y_pred = np.array([0, 1, 0])
+    y_pred = np.array([0, 0, 0])
 
-    metrics = evaluate_model(y_true, y_pred)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        metrics = evaluate_model(y_true, y_pred)
+
     assert "Accuracy" in metrics, "Accuracy metric is missing."
     assert "Precision" in metrics, "Precision metric is missing."
     assert "Recall" in metrics, "Recall metric is missing."
     assert "F1-Score" in metrics, "F1-Score metric is missing."
+    assert metrics == {
+        "Accuracy": 1 / 3,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1-Score": 0.0,
+    }
 
 
 if __name__ == "__main__":
